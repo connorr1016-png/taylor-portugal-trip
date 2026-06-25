@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taylor's Version: The Portugal Era</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ink:#1f2a30;
+    --ink-soft:#5c6b70;
+    --azulejo:#2b6586;
+    --azulejo-deep:#163243;
+    --azulejo-pale:#e4eef2;
+    --terracotta:#c1502e;
+    --terracotta-deep:#8f3a20;
+    --gold:#cf9a3c;
+    --cream:#faf4e8;
+    --paper:#fffbf2;
+    --line:#ddd2bd;
+    --radius:14px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:800;
+    margin:0;
+    color:var(--azulejo-deep);
+    line-height:1.08;
+  }
+  a{color:var(--terracotta);}
+  img{max-width:100%;display:block;}
+
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:12px;
+    font-weight:700;
+    color:var(--terracotta);
+  }
+
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,244,232,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .navwrap{
+    max-width:980px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;
+  }
+  .navmark{
+    font-family:'Fraunces',serif;font-weight:800;font-size:17px;
+    color:var(--azulejo-deep);white-space:nowrap;
+  }
+  .navmark em{color:var(--terracotta);font-style:italic;}
+  .navlinks{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;}
+  .navlinks::-webkit-scrollbar{display:none;}
+  .navlinks a{
+    font-family:'Space Mono',monospace;
+    font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    text-decoration:none;color:var(--ink-soft);white-space:nowrap;
+    border-bottom:2px solid transparent;padding-bottom:4px;
+    transition:color .15s, border-color .15s;
+  }
+  .navlinks a:hover{color:var(--terracotta);border-color:var(--terracotta);}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    padding:86px 24px 64px;
+    background:
+      radial-gradient(circle at 14% 18%, rgba(43,101,134,.10), transparent 45%),
+      radial-gradient(circle at 86% 76%, rgba(193,80,46,.10), transparent 42%),
+      var(--cream);
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{max-width:980px;margin:0 auto;text-align:center;position:relative;}
+  .stampnum{
+    position:absolute;
+    top:-18px; right:6%;
+    font-family:'Fraunces',serif;
+    font-weight:800;
+    font-size:140px;
+    color:var(--azulejo);
+    opacity:.08;
+    transform:rotate(8deg);
+    pointer-events:none;
+    line-height:1;
+  }
+  .hero h1{
+    font-size:clamp(40px,7vw,76px);
+    letter-spacing:-.01em;
+    margin:18px 0 10px;
+  }
+  .hero h1 em{font-style:italic;color:var(--terracotta);}
+  .hero .sub{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:500;
+    font-size:clamp(17px,2.4vw,22px);
+    color:var(--azulejo);
+    margin-bottom:26px;
+  }
+  .route{
+    display:flex;align-items:center;justify-content:center;
+    gap:10px;flex-wrap:wrap;
+    font-family:'Space Mono',monospace;font-size:13px;
+    color:var(--ink-soft);letter-spacing:.04em;
+  }
+  .route .city{
+    background:var(--paper);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px;
+    color:var(--azulejo-deep);font-weight:700;
+  }
+  .route .arrow{color:var(--terracotta);}
+  .hero-names{
+    margin-top:30px;font-family:'Space Mono',monospace;
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- COUNTDOWN ---------- */
+  .countdown{
+    display:flex;justify-content:center;gap:10px;align-items:center;
+    margin-top:34px;flex-wrap:wrap;
+  }
+  .cd-unit{
+    background:var(--azulejo-deep);color:var(--cream);
+    border-radius:10px;padding:12px 16px;min-width:64px;text-align:center;
+    box-shadow:0 4px 0 rgba(22,50,67,.18);
+  }
+  .cd-num{
+    display:block;font-family:'Space Mono',monospace;font-weight:700;
+    font-size:clamp(22px,4vw,32px);letter-spacing:.02em;line-height:1;
+  }
+  .cd-lab{
+    display:block;font-family:'Space Mono',monospace;font-size:9px;
+    letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-top:5px;
+  }
+  .cd-sep{font-family:'Fraunces',serif;font-weight:800;font-size:24px;color:var(--terracotta);}
+  .cd-caption{
+    margin-top:14px;font-family:'Space Mono',monospace;font-size:12px;
+    letter-spacing:.06em;color:var(--ink-soft);text-transform:uppercase;
+  }
+  .cd-caption.cd-live{color:var(--terracotta);font-weight:700;}
+  @media (max-width:480px){
+    .cd-unit{min-width:54px;padding:10px 10px;}
+  }
+
+  /* ---------- SECTION HEADINGS ---------- */
+  section{padding:64px 0;}
+  .sec-head{margin-bottom:34px;max-width:640px;}
+  .sec-head h2{font-size:clamp(28px,4vw,38px);margin-top:6px;}
+  .sec-head p{color:var(--ink-soft);margin-top:10px;font-size:15.5px;}
+
+  /* ---------- OVERVIEW STATS ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  }
+  .stat{
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px 16px;text-align:center;
+  }
+  .stat .num{font-family:'Fraunces',serif;font-weight:800;font-size:26px;color:var(--azulejo-deep);}
+  .stat .lab{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px;}
+
+  /* ---------- BOARDING PASS ---------- */
+  .pass-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .pass{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .pass-main{flex:1;padding:22px 20px;position:relative;}
+  .pass-main .eyebrow{margin-bottom:6px;}
+  .pass-route{
+    display:flex;align-items:center;gap:14px;margin:14px 0 18px;
+  }
+  .pass-route .pt{font-family:'Fraunces',serif;font-weight:800;font-size:28px;color:var(--azulejo-deep);}
+  .pass-route .plane{color:var(--terracotta);font-size:18px;}
+  .pass-route .sub{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-soft);display:block;margin-top:2px;letter-spacing:.04em;}
+  .pass-meta{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;
+    font-family:'Space Mono',monospace;font-size:12.5px;
+  }
+  .pass-meta .k{color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;font-size:10.5px;}
+  .pass-meta .v{color:var(--ink);font-weight:700;margin-top:2px;}
+  .pass-stub{
+    width:96px;flex-shrink:0;
+    background:var(--azulejo-deep);
+    color:var(--azulejo-pale);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    position:relative;
+    padding:14px 6px;
+  }
+  .pass-stub::before{
+    content:"";position:absolute;left:-10px;top:50%;
+    width:20px;height:20px;border-radius:50%;background:var(--cream);
+    transform:translateY(-50%);
+  }
+  .pass-stub .code{font-family:'Space Mono',monospace;font-weight:700;font-size:14px;letter-spacing:.04em;}
+  .pass-stub .tag{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-top:8px;writing-mode:vertical-rl;}
+  .pass-note{
+    grid-column:1/-1;margin-top:16px;font-size:13px;color:var(--ink-soft);
+    border-top:1px dashed var(--line);padding-top:12px;
+  }
+
+  /* ---------- STAYS ---------- */
+  .stay-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .stay-grid-3{grid-template-columns:1fr 1fr 1fr;}
+  @media (max-width:900px){.stay-grid-3{grid-template-columns:1fr;}}
+
+  /* ---------- ROUTE MAP ---------- */
+  .map-wrap{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;
+  }
+  .route-svg{width:100%;height:auto;display:block;}
+  .svg-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;}
+  .svg-place{font-family:'Fraunces',serif;font-weight:700;font-size:15px;}
+  .svg-sub{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.08em;opacity:.7;}
+  .map-legend{
+    display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;padding-top:16px;
+    border-top:1px dashed var(--line);justify-content:center;
+  }
+  .legend-item{display:flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:11.5px;color:var(--ink-soft);}
+  .legend-swatch{width:22px;height:3px;border-radius:2px;flex-shrink:0;}
+  .legend-swatch.dash{background:repeating-linear-gradient(to right, var(--gold) 0 6px, transparent 6px 10px);}
+  .legend-swatch.car{background:var(--terracotta);}
+  .legend-swatch.train{background:var(--azulejo);}
+  .legend-swatch.tour{background:repeating-linear-gradient(to right, #7c8d6f 0 3px, transparent 3px 6px);}
+  .stay{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;
+  }
+  .stay .city-tag{
+    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--azulejo);background:var(--azulejo-pale);
+    display:inline-block;padding:4px 10px;border-radius:999px;margin-bottom:12px;
+  }
+  .stay h3{font-size:23px;}
+  .stay .where{color:var(--ink-soft);font-size:14px;margin-top:4px;}
+  .stay-dates{
+    margin:18px 0;display:flex;flex-direction:column;gap:8px;
+  }
+  .stay-dates .row{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:13.5px;border-bottom:1px dotted var(--line);padding-bottom:8px;
+  }
+  .stay-dates .row .lab{color:var(--ink-soft);}
+  .stay-dates .row .val{font-family:'Space Mono',monospace;font-weight:700;color:var(--ink);}
+  .stay-price{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    background:var(--cream);border-radius:10px;padding:14px 16px;margin:16px 0;
+  }
+  .stay-price .avg .num{font-family:'Fraunces',serif;font-weight:800;font-size:28px;color:var(--terracotta);}
+  .stay-price .avg .num span{font-size:14px;font-weight:600;color:var(--ink-soft);font-family:'Inter',sans-serif;}
+  .stay-price .total{text-align:right;font-size:12.5px;color:var(--ink-soft);}
+  .stay-price .total b{display:block;color:var(--ink);font-size:14px;}
+  .stay p.blurb{font-size:14px;color:var(--ink-soft);margin-top:6px;}
+  .lodging-total{
+    margin-top:22px;text-align:center;font-family:'Space Mono',monospace;
+    font-size:13px;color:var(--ink-soft);
+  }
+  .lodging-total b{color:var(--azulejo-deep);}
+
+  /* ---------- ITINERARY ---------- */
+  .timeline{position:relative;}
+  .timeline::before{
+    content:"";position:absolute;left:64px;top:6px;bottom:6px;width:1px;
+    background:repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 12px);
+  }
+  @media (max-width:640px){.timeline::before{left:34px;}}
+
+  .day{
+    display:grid;grid-template-columns:128px 1fr;gap:0;
+    margin-bottom:28px;position:relative;
+  }
+  @media (max-width:640px){.day{grid-template-columns:68px 1fr;}}
+
+  .day-pin{padding-top:26px;text-align:center;position:relative;}
+  .day-pin .dot{
+    width:13px;height:13px;border-radius:50%;background:var(--terracotta);
+    border:3px solid var(--cream);margin:0 auto 8px;position:relative;z-index:2;
+  }
+  .day-pin .dnum{font-family:'Space Mono',monospace;font-weight:700;font-size:11px;color:var(--azulejo-deep);letter-spacing:.04em;}
+  .day-pin .ddate{font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-soft);margin-top:2px;}
+
+  .day-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 24px 20px;position:relative;margin-left:14px;
+  }
+  .day-card::before{
+    content:"";position:absolute;left:-7px;top:30px;width:14px;height:14px;
+    background:var(--paper);border-left:1px solid var(--line);border-bottom:1px solid var(--line);
+    transform:rotate(45deg);
+  }
+  .day-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .day-tag{
+    font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;font-weight:700;
+  }
+  .tag-travel{background:#efe6d8;color:var(--terracotta-deep);}
+  .tag-arrival{background:var(--azulejo-pale);color:var(--azulejo-deep);}
+  .tag-sight{background:#f1e6d2;color:#8a611c;}
+  .tag-trip{background:#e7eedf;color:#4a6b35;}
+  .tag-slow{background:#f3e3e9;color:#8a3a52;}
+
+  .day-card h3{font-size:22px;margin-top:10px;}
+  .day-loc{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--ink-soft);margin-top:4px;letter-spacing:.03em;}
+
+  .day-schedule{margin:18px 0 16px;display:flex;flex-direction:column;gap:10px;}
+  .day-schedule .block{display:grid;grid-template-columns:80px 1fr;gap:14px;font-size:14px;}
+  .day-schedule .block .when{
+    font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--azulejo);padding-top:2px;
+  }
+  .day-schedule .block .what{color:var(--ink);}
+
+  .day-foot{
+    margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;
+  }
+  @media (max-width:560px){.day-foot{grid-template-columns:1fr;}}
+  .day-foot .item .lab{
+    font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--terracotta);margin-bottom:3px;
+  }
+  .day-foot .item .txt{font-size:13.5px;color:var(--ink-soft);}
+  .day-foot .item .txt b{color:var(--ink);font-weight:600;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--azulejo-deep);color:#dfe9ed;padding:54px 24px 40px;margin-top:30px;
+  }
+  footer .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;}
+  @media (max-width:700px){footer .wrap{grid-template-columns:1fr;}}
+  footer h4{color:#fff;font-size:19px;margin-bottom:14px;}
+  footer p{color:#b9cdd4;font-size:14px;}
+  footer ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;}
+  footer li{font-size:13.5px;color:#cfdde2;padding-left:18px;position:relative;}
+  footer li::before{content:"—";position:absolute;left:0;color:var(--gold);}
+  .footer-sign{
+    margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);
+    font-family:'Space Mono',monospace;font-size:11.5px;color:#8fa7ae;letter-spacing:.05em;
+    max-width:980px;margin-left:auto;margin-right:auto;
+  }
+
+  @media (max-width:760px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .pass-grid{grid-template-columns:1fr;}
+    .stay-grid{grid-template-columns:1fr;}
+    .stampnum{display:none;}
+  }
+
+  /* ---------- TRIP JOURNAL ---------- */
+  .day-journal{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);}
+  .journal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  .journal-head .lab{
+    font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--azulejo);
+  }
+  .add-photo{
+    font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.04em;
+    color:var(--terracotta);border:1px dashed var(--terracotta);border-radius:999px;
+    padding:5px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+    transition:background .15s;
+  }
+  .add-photo:hover{background:rgba(193,80,46,.08);}
+  .add-photo input{display:none;}
+  .gallery{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-height:8px;}
+  .gallery .thumb{
+    width:68px;height:68px;border-radius:8px;overflow:hidden;cursor:pointer;
+    border:1px solid var(--line);flex-shrink:0;background:var(--cream);
+    transition:transform .15s;
+  }
+  .gallery .thumb:hover{transform:scale(1.04);}
+  .gallery .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .gallery .empty{
+    font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-soft);font-style:italic;
+  }
+
+  /* lightbox */
+  .lightbox{
+    position:fixed;inset:0;background:rgba(20,24,27,.86);
+    display:none;align-items:center;justify-content:center;z-index:300;padding:24px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox-card{
+    background:var(--paper);border-radius:var(--radius);max-width:520px;width:100%;
+    padding:18px;max-height:88vh;overflow:auto;
+  }
+  .lightbox-card img{width:100%;border-radius:10px;max-height:55vh;object-fit:contain;background:var(--cream);display:block;}
+  .lightbox-meta{margin-top:14px;}
+  .lightbox-cap{
+    width:100%;font-family:'Inter',sans-serif;font-size:14px;border:1px solid var(--line);
+    border-radius:8px;padding:9px 11px;background:var(--cream);color:var(--ink);
+  }
+  .lightbox-actions{display:flex;gap:8px;margin-top:12px;}
+  .lb-btn{
+    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;
+    border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 12px;cursor:pointer;flex:1;
+  }
+  .lb-btn.danger{color:#a23a2a;border-color:#cf9484;}
+  .lb-close{
+    margin-top:14px;width:100%;text-align:center;font-family:'Space Mono',monospace;
+    font-size:11px;color:var(--ink-soft);cursor:pointer;letter-spacing:.05em;text-transform:uppercase;
+  }
+
+  /* today badge */
+  .today-badge{
+    display:inline-block;margin-top:5px;font-family:'Space Mono',monospace;font-size:8.5px;
+    letter-spacing:.1em;text-transform:uppercase;background:var(--terracotta);color:#fff;
+    padding:2px 7px;border-radius:999px;animation:pulse 2s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+  .day-card.is-today{border-color:var(--terracotta);box-shadow:0 0 0 3px rgba(193,80,46,.12);}
+
+  /* packing checklist */
+  .checklist{display:flex;flex-direction:column;gap:11px;list-style:none;margin:0;padding:0;}
+  .checklist li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:#cfdde2;}
+  .checklist input[type=checkbox]{
+    margin-top:2px;width:16px;height:16px;accent-color:var(--gold);cursor:pointer;flex-shrink:0;
+  }
+  .checklist label{cursor:pointer;}
+  .checklist li.checked label{color:#7f9aa1;text-decoration:line-through;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navwrap">
+    <div class="navmark">Taylor's <em>Version</em>: Portugal</div>
+    <div class="navlinks">
+      <a href="#overview">Overview</a>
+      <a href="#map">Map</a>
+      <a href="#flights">Flights</a>
+      <a href="#stays">Stays</a>
+      <a href="#itinerary">Itinerary</a>
+      <a href="#eats">Eat &amp; Drink</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="overview">
+  <div class="hero-inner">
+    <span class="stampnum">30</span>
+    <span class="eyebrow">The Dirty Thirty Tour</span>
+    <h1>Taylor's <em>Version</em>:<br>The Portugal Era</h1>
+    <div class="sub">Ten days, three cities, one very good birthday</div>
+    <div class="route">
+      <span class="city">YYZ</span><span class="arrow">✈</span>
+      <span class="city">LIS</span><span class="arrow">→</span>
+      <span class="city">SINTRA</span><span class="arrow">→</span>
+      <span class="city">LAGOS</span><span class="arrow">→</span>
+      <span class="city">PORTO</span><span class="arrow">→</span>
+      <span class="city">DOURO</span><span class="arrow">→</span>
+      <span class="city">LIS</span><span class="arrow">✈</span>
+      <span class="city">YYZ</span>
+    </div>
+    <div class="hero-names">Oct 15 – Oct 24, 2026 · TAP Air Portugal, nonstop · Carry-on only</div>
+
+    <div class="countdown" id="countdown">
+      <div class="cd-unit"><span class="cd-num" id="cd-days">00</span><span class="cd-lab">Days</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><span class="cd-num" id="cd-hours">00</span><span class="cd-lab">Hours</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><span class="cd-num" id="cd-mins">00</span><span class="cd-lab">Min</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><span class="cd-num" id="cd-secs">00</span><span class="cd-lab">Sec</span></div>
+    </div>
+    <div class="cd-caption" id="cd-caption">until wheels up — TP258 to Lisbon</div>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="num">10</div><div class="lab">Days / 9 Nights</div></div>
+    <div class="stat"><div class="num">3</div><div class="lab">Home Bases</div></div>
+    <div class="stat"><div class="num">0</div><div class="lab">Checked Bags</div></div>
+    <div class="stat"><div class="num">30</div><div class="lab">Candles To Blow Out</div></div>
+  </div>
+</section>
+
+<section class="wrap" id="map">
+  <div class="sec-head">
+    <span class="eyebrow">The Big Picture</span>
+    <h2>The route</h2>
+    <p>One flight in, one flight out, and everything in between mapped by how you're actually getting there.</p>
+  </div>
+
+  <div class="map-wrap">
+    <svg class="route-svg" viewBox="0 0 920 600" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- ocean label -->
+      <text x="230" y="120" class="svg-sub" fill="#5c6b70" text-anchor="middle">ATLANTIC OCEAN</text>
+
+      <!-- Portugal landmass -->
+      <path d="M460,70 Q410,90 415,150 Q390,200 410,260 Q385,320 405,380 Q390,430 420,470 Q460,520 510,515 Q570,510 595,460 Q625,420 605,360 Q635,300 610,240 Q630,180 600,130 Q570,80 460,70 Z"
+            fill="#e4eef2" stroke="#2b6586" stroke-width="1.5" opacity="0.55"/>
+      <text x="500" y="40" class="svg-sub" fill="#163243" text-anchor="middle" letter-spacing="2">PORTUGAL</text>
+
+      <!-- ===== ROUTES (drawn before pins so pins sit on top) ===== -->
+
+      <!-- Flight: Toronto <-> Lisbon -->
+      <path d="M90,250 Q270,110 450,340" fill="none" stroke="#cf9a3c" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+
+      <!-- Train: Lisbon -> Sintra -->
+      <path d="M450,340 L400,330" fill="none" stroke="#2b6586" stroke-width="2.5"/>
+
+      <!-- Car: Lisbon -> Lagos -->
+      <path d="M450,340 Q410,400 470,470" fill="none" stroke="#c1502e" stroke-width="2.5"/>
+
+      <!-- Car: Lagos -> Porto (long way north) -->
+      <path d="M470,470 Q660,300 470,140" fill="none" stroke="#c1502e" stroke-width="2.5"/>
+
+      <!-- Tour: Porto -> Douro -->
+      <path d="M470,140 Q510,120 560,160" fill="none" stroke="#7c8d6f" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round"/>
+
+      <!-- Train: Porto -> Lisbon -->
+      <path d="M470,140 Q395,240 450,340" fill="none" stroke="#2b6586" stroke-width="2.5"/>
+
+      <!-- ===== LEG BADGES ===== -->
+      <g>
+        <rect x="215" y="155" width="120" height="34" rx="17" fill="#fffbf2" stroke="#cf9a3c" stroke-width="1.5"/>
+        <text x="275" y="172" class="svg-label" fill="#1f2a30" text-anchor="middle">✈ TP258 / TP259</text>
+        <text x="275" y="184" class="svg-sub" fill="#5c6b70" text-anchor="middle">YYZ ⇄ LIS · NONSTOP</text>
+      </g>
+
+      <g>
+        <rect x="345" y="345" width="84" height="28" rx="14" fill="#fffbf2" stroke="#2b6586" stroke-width="1.5"/>
+        <text x="387" y="363" class="svg-label" fill="#1f2a30" text-anchor="middle">TRAIN · 40M</text>
+      </g>
+
+      <g>
+        <rect x="340" y="400" width="108" height="28" rx="14" fill="#fffbf2" stroke="#c1502e" stroke-width="1.5"/>
+        <text x="394" y="418" class="svg-label" fill="#1f2a30" text-anchor="middle">CAR · 2H45M</text>
+      </g>
+
+      <g>
+        <rect x="615" y="288" width="118" height="34" rx="17" fill="#fffbf2" stroke="#c1502e" stroke-width="1.5"/>
+        <text x="674" y="305" class="svg-label" fill="#1f2a30" text-anchor="middle">CAR · 5H15M</text>
+        <text x="674" y="317" class="svg-sub" fill="#5c6b70" text-anchor="middle">+ COIMBRA STOP</text>
+      </g>
+
+      <g>
+        <rect x="535" y="108" width="104" height="28" rx="14" fill="#fffbf2" stroke="#7c8d6f" stroke-width="1.5"/>
+        <text x="587" y="126" class="svg-label" fill="#1f2a30" text-anchor="middle">GUIDED TOUR</text>
+      </g>
+
+      <g>
+        <rect x="320" y="225" width="108" height="28" rx="14" fill="#fffbf2" stroke="#2b6586" stroke-width="1.5"/>
+        <text x="374" y="243" class="svg-label" fill="#1f2a30" text-anchor="middle">TRAIN · 2H45M</text>
+      </g>
+
+      <!-- ===== PINS ===== -->
+
+      <!-- Toronto -->
+      <circle cx="90" cy="250" r="7" fill="#163243" stroke="#fffbf2" stroke-width="2"/>
+      <text x="90" y="280" class="svg-place" fill="#163243" text-anchor="middle">Toronto</text>
+      <text x="90" y="294" class="svg-sub" fill="#5c6b70" text-anchor="middle">DAY 1 &amp; 10</text>
+
+      <!-- Porto -->
+      <circle cx="470" cy="140" r="7" fill="#c1502e" stroke="#fffbf2" stroke-width="2"/>
+      <text x="470" y="118" class="svg-place" fill="#8f3a20" text-anchor="middle">Porto</text>
+      <text x="470" y="104" class="svg-sub" fill="#5c6b70" text-anchor="middle">DAYS 7–10</text>
+
+      <!-- Douro -->
+      <circle cx="560" cy="160" r="6" fill="#7c8d6f" stroke="#fffbf2" stroke-width="2"/>
+      <text x="585" y="180" class="svg-place" fill="#5b6b4f" text-anchor="start" font-size="13">Douro</text>
+      <text x="585" y="193" class="svg-sub" fill="#5c6b70" text-anchor="start">DAY 9</text>
+
+      <!-- Lisbon -->
+      <circle cx="450" cy="340" r="8" fill="#163243" stroke="#fffbf2" stroke-width="2.5"/>
+      <text x="450" y="368" class="svg-place" fill="#163243" text-anchor="middle">Lisbon</text>
+      <text x="450" y="382" class="svg-sub" fill="#5c6b70" text-anchor="middle">DAYS 2–5 &amp; 10</text>
+
+      <!-- Sintra -->
+      <circle cx="400" cy="330" r="6" fill="#2b6586" stroke="#fffbf2" stroke-width="2"/>
+      <text x="370" y="315" class="svg-place" fill="#2b6586" text-anchor="middle" font-size="13">Sintra</text>
+      <text x="370" y="302" class="svg-sub" fill="#5c6b70" text-anchor="middle">DAY 4</text>
+
+      <!-- Lagos -->
+      <circle cx="470" cy="470" r="7" fill="#c1502e" stroke="#fffbf2" stroke-width="2"/>
+      <text x="470" y="498" class="svg-place" fill="#8f3a20" text-anchor="middle">Lagos</text>
+      <text x="470" y="512" class="svg-sub" fill="#5c6b70" text-anchor="middle">DAYS 5–7</text>
+
+    </svg>
+
+    <div class="map-legend">
+      <div class="legend-item"><span class="legend-swatch dash"></span> Flight (TAP Air Portugal)</div>
+      <div class="legend-item"><span class="legend-swatch car"></span> Rental car</div>
+      <div class="legend-item"><span class="legend-swatch train"></span> Train</div>
+      <div class="legend-item"><span class="legend-swatch tour"></span> Guided day trip</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="flights">
+  <div class="sec-head">
+    <span class="eyebrow">Getting There</span>
+    <h2>Flights — TAP Air Portugal</h2>
+    <p>Nonstop both ways out of Toronto Pearson — the only nonstop option to Portugal from this part of the world. Both flights are red-eye-flavored, which works in your favor: sleep through the ocean, wake up close to your destination.</p>
+  </div>
+
+  <div class="pass-grid">
+    <div class="pass">
+      <div class="pass-main">
+        <span class="eyebrow">Outbound · Thu Oct 15</span>
+        <div class="pass-route">
+          <span class="pt">YYZ</span><span class="plane">✈</span><span class="pt">LIS</span>
+        </div>
+        <div class="pass-meta">
+          <div><div class="k">Depart</div><div class="v">5:35 PM</div></div>
+          <div><div class="k">Arrive</div><div class="v">5:25 AM +1</div></div>
+          <div><div class="k">Duration</div><div class="v">~7h 10m</div></div>
+          <div><div class="k">Stops</div><div class="v">Nonstop</div></div>
+          <div class="pass-note">Lands Friday morning, Oct 16. Grab coffee at the airport — you'll be in Baixa before the city's fully awake.</div>
+        </div>
+      </div>
+      <div class="pass-stub">
+        <div class="code">TP258</div>
+        <div class="tag">Boarding</div>
+      </div>
+    </div>
+
+    <div class="pass">
+      <div class="pass-main">
+        <span class="eyebrow">Return · Sat Oct 24</span>
+        <div class="pass-route">
+          <span class="pt">LIS</span><span class="plane">✈</span><span class="pt">YYZ</span>
+        </div>
+        <div class="pass-meta">
+          <div><div class="k">Depart</div><div class="v">5:40 PM</div></div>
+          <div><div class="k">Arrive</div><div class="v">9:00 PM</div></div>
+          <div><div class="k">Duration</div><div class="v">~8h 20m</div></div>
+          <div><div class="k">Stops</div><div class="v">Nonstop</div></div>
+          <div class="pass-note">Same-day arrival thanks to the time difference — home in Toronto by dinner, no jet lag double-whammy.</div>
+        </div>
+      </div>
+      <div class="pass-stub">
+        <div class="code">TP259</div>
+        <div class="tag">Boarding</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="getting-around">
+  <div class="sec-head">
+    <span class="eyebrow">Domestic Legs</span>
+    <h2>Getting around Portugal</h2>
+    <p>One rental car covers the whole middle stretch of the trip — Lisbon down to the Algarve, then straight up to Porto. The only other leg is the train back to Lisbon at the very end.</p>
+  </div>
+  <div class="stay-grid">
+    <div class="stay">
+      <span class="city-tag">Mon Oct 19 – Wed Oct 21</span>
+      <h3>Rental Car</h3>
+      <div class="where">Lisbon → Lagos → Porto, one-way drop-off</div>
+      <div class="stay-dates">
+        <div class="row"><span class="lab">Pick up</span><span class="val">Lisbon, Mon Oct 19</span></div>
+        <div class="row"><span class="lab">Lisbon → Lagos</span><span class="val">~2h 45m</span></div>
+        <div class="row"><span class="lab">Lagos → Porto</span><span class="val">~5h 15m</span></div>
+        <div class="row" style="border-bottom:none;"><span class="lab">Drop off</span><span class="val">Porto, Wed Oct 21</span></div>
+      </div>
+      <p class="blurb">Book a one-way rental (Lisbon pickup, Porto drop-off) — expect a one-way fee on top of the daily rate, worth comparing a couple of companies. The Lagos–Porto leg is the long one: build in a lunch/stretch stop around Coimbra, which sits right on the A1 about two-thirds of the way up.</p>
+    </div>
+
+    <div class="stay">
+      <span class="city-tag">Sat Oct 24</span>
+      <h3>Porto → Lisbon</h3>
+      <div class="where">Alfa Pendular train, then metro to LIS</div>
+      <div class="stay-dates">
+        <div class="row"><span class="lab">Train time</span><span class="val">~2h 45m</span></div>
+        <div class="row"><span class="lab">Suggested departure</span><span class="val">~11:00 AM</span></div>
+        <div class="row" style="border-bottom:none;"><span class="lab">Then</span><span class="val">Metro red line → LIS</span></div>
+      </div>
+      <p class="blurb">Arrive Lisbon's Oriente station by ~1:45 PM, hop the metro straight to the airport — comfortable buffer before TP259 departs at 5:40 PM, no taxi needed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="stays">
+  <div class="sec-head">
+    <span class="eyebrow">Where You're Sleeping</span>
+    <h2>Hotels — central, walkable, low-effort</h2>
+    <p>Three home bases, each dead-center in its own old quarter. No re-booking a Lisbon room at the end — the trip closes out in Porto, with a same-day train and flight home.</p>
+  </div>
+
+  <div class="stay-grid stay-grid-3">
+    <div class="stay">
+      <span class="city-tag">Lisbon · Baixa</span>
+      <h3>Vincci Baixa</h3>
+      <div class="where">Praça dos Restauradores area · flat 5–10 min walk to Chiado, the river, and the Alfama tram</div>
+      <div class="stay-dates">
+        <div class="row"><span class="lab">Check in</span><span class="val">Fri, Oct 16</span></div>
+        <div class="row"><span class="lab">Check out</span><span class="val">Mon, Oct 19</span></div>
+        <div class="row" style="border-bottom:none;"><span class="lab">Nights</span><span class="val">3</span></div>
+      </div>
+      <div class="stay-price">
+        <div class="avg"><div class="num">$265<span> /night avg</span></div></div>
+        <div class="total">3 nights total<b>≈ $795</b></div>
+      </div>
+      <p class="blurb">Great cost-to-location ratio for the Baixa grid — well-kept rooms, solid breakfast, and you can walk to almost everything on the Lisbon leg without a rideshare.</p>
+    </div>
+
+    <div class="stay">
+      <span class="city-tag">Lagos · Old Town</span>
+      <h3>Lagos Avenida Hotel</h3>
+      <div class="where">Right at the pedestrian bridge linking the Marina to Old Town · steps from the train station</div>
+      <div class="stay-dates">
+        <div class="row"><span class="lab">Check in</span><span class="val">Mon, Oct 19</span></div>
+        <div class="row"><span class="lab">Check out</span><span class="val">Wed, Oct 21</span></div>
+        <div class="row" style="border-bottom:none;"><span class="lab">Nights</span><span class="val">2</span></div>
+      </div>
+      <div class="stay-price">
+        <div class="avg"><div class="num">$240<span> /night avg</span></div></div>
+        <div class="total">2 nights total<b>≈ $480</b></div>
+      </div>
+      <p class="blurb">Central enough to walk to Old Town and the Marina, with easy access to the beaches and Ponta da Piedade by car. On-street parking nearby for the rental.</p>
+    </div>
+
+    <div class="stay">
+      <span class="city-tag">Porto · Ribeira</span>
+      <h3>Ribeira Douro Hotel</h3>
+      <div class="where">Heart of Ribeira · steps from the river, the Dom Luís I bridge, and São Bento station</div>
+      <div class="stay-dates">
+        <div class="row"><span class="lab">Check in</span><span class="val">Wed, Oct 21</span></div>
+        <div class="row"><span class="lab">Check out</span><span class="val">Sat, Oct 24</span></div>
+        <div class="row" style="border-bottom:none;"><span class="lab">Nights</span><span class="val">3</span></div>
+      </div>
+      <div class="stay-price">
+        <div class="avg"><div class="num">$220<span> /night avg</span></div></div>
+        <div class="total">3 nights total<b>≈ $660</b></div>
+      </div>
+      <p class="blurb">A handsomely renovated historic building right in the Ribeira — colorful houses, river views, and the bridge to Vila Nova de Gaia all on foot. Last stay of the trip, full 3 nights for Porto and Douro.</p>
+    </div>
+  </div>
+
+  <div class="lodging-total">Estimated lodging total for the trip: <b>~$1,935</b> (one room each stay, double occupancy — rates fluctuate by booking window, reconfirm before you pay)</div>
+</section>
+
+<section class="wrap" id="itinerary">
+  <div class="sec-head">
+    <span class="eyebrow">Day by Day</span>
+    <h2>The full itinerary</h2>
+    <p>Ten days, mapped out morning to night — flights and trains, the must-see stops, and exactly where to eat after a long day of walking. Each day's got a spot to drop in photos as you go — they'll be here next time you open this page.</p>
+  </div>
+
+  <div class="timeline">
+
+    <!-- DAY 1 -->
+    <div class="day" id="day-01" data-date="2026-10-15">
+      <div class="day-pin"><div class="dot"></div><div class="dnum">DAY 01</div><div class="ddate">Thu Oct 15</div></div>
+      <div class="day-card">
+        <div class="day-top">
+          <div><h3>Wheels up</h3><div class="day-loc">TORONTO → IN FLIGHT</div></div>
+          <span class="day-tag tag-travel">Travel Day</span>
+        </div>
+        <div class="day-schedule">
+          <div class="block"><span class="when">Evening</span><span class="what">Pearson check-in — carry-on only means you skip the bag-drop line entirely. Get there with time to spare anyway.</span></div>
+          <div class="block"><span class="when">5:35 PM</span><span class="what">TP258 departs YYZ, nonstop to Lisbon.</span></div>
+          <div class="block"><span class="when">Overnight</span><span class="what">Sleep through the Atlantic. TAP serves a meal on board.</span></div>
+        </div>
+        <div class="day-foot">
+          <div class="item"><div class="lab">Don't Miss</div><div class="txt">Nothing tonight — this one's just the flight.</div></div>
+          <div class="item"><div class="lab">Eat &amp; Drink</div><div class="txt">Dinner at the airport before boarding; pack light snacks for the cabin.</div></div>
+        </div>
+        <div class="day-journal" data-day="01">
+          <div class="journal-head"><span class="lab">Trip Journal</span><label class="add-photo">+ Add photo<input type="file" accept="image/*" multiple onchange="handleFiles(this,'01')"></label></div>
+          <div class="gallery" id="gallery-01"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day" id="day-02" data-date="2026-10-16">
+      <div class="day-pin"><div class="dot"></div><div class="dnum">DAY 02</div><div class="ddate">Fri Oct 16</div></div>
+      <div class="day-card">
+        <div class="day-top">
+          <div><h3>Touch down in Lisbon</h3><div class="day-loc">LISBON · BAIXA / CHIADO / ALFAMA</div></div>
+          <span class="day-tag tag-arrival">Arrival</span>
+        </div>
+        <div class="day-schedule">
+          <div class="block"><span class="when">Morning</span><span class="what">Land ~5:25 AM. Metro or taxi into Baixa (~25 min). Check in at Vincci Baixa — ask about early check-in, or store bags and head straight out.</span></div>
+          <div class="block"><span class="when">Afternoon</span><span class="what">Slow wander through Baixa, Chiado, and the edge of Alfama. Movement and sunlight beat the jet lag better than a nap will.</span></div>
+          <div class="block"><span class="when">Evening</span><span class="what">Easy, early dinner. Early night — you'll thank yourself tomorrow.</span></div>
+        </div>
+        <div class="day-foot">
+          <div class="item"><div class="lab">Don't Miss</div><div class="txt">Praça do Comércio at golden hour, river side.</div></div>
+          <div class="item"><div class="lab">Eat &amp; Drink</div><div class="txt"><b>Taberna da Rua das Flores</b> — old-school Lisbon tavern, unfussy and exactly right for night one.</div></div>
+        </div>
+        <div class="day-journal" data-day="02">
+          <div class="journal-head"><span class="lab">Trip Journal</span><label class="add-photo">+ Add photo<input type="file" accept="image/*" multiple onchange="handleFiles(this,'02')"></label></div>
+          <div class="gallery" id="gallery-02"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day" id="day-03" data-date="2026-10-17">
+      <div class="day-pin"><div class="dot"></div><div class="dnum">DAY 03</div><div class="ddate">Sat Oct 17</div></div>
+      <div class="day-card">
+        <div class="day-top">
+          <div><h3>Monks, monuments &amp; custard tarts</h3><div class="day-loc">LISBON · BELÉM / LX FACTORY / ALFAMA</div></div>
+          <span class="day-tag tag-sight">Sightseeing</span>
+        </div>
+        <div class="day-schedule">
+          <div class="block"><span class="when">Morning</span><span class="what">Tram or rideshare to Belém — Jerónimos Monastery, then the Belém Tower.</span></div>
+          <div class="block"><span class="when">Midday</span><span class="what">Pastéis de Belém for the original custard tart, still warm from the oven.</span></div>
+          <div class="block"><span class="when">Afternoon</span><span class="what">LX Factory — converted industrial complex full of shops and coffee.</span></div>
+          <div class="block"><span class="when">Evening</span><span class="what">Fado dinner back in Alfama.</span></div>
+        </div>
+        <div class="day-foot">
+          <div class="item"><div class="lab">Don't Miss</div><div class="txt">A pastel de nata eaten standing up, still hot.</div></div>
+          <div class="item"><div class="lab">Eat &amp; Drink</div><div class="txt"><b>O Segredo de Alfama</b> — dinner with live fado, two different vocal styles through the night.</div></div>
+        </div>
+        <div class="day-journal" data-day="03">
+          <div class="journal-head"><span class="lab">Trip Journal</span><label class="add-photo">+ Add photo<input type="file" accept="image/*" multiple onchange="handleFiles(this,'03')"></label></div>
+          <div class="gallery" id="gallery-03"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 4 -->
+    <div class="day" id="day-04" data-date="2026-10-18">
+      <div class="day-pin"><div class="dot"></div><div class="dnum">DAY 04</div><div class="ddate">Sun Oct 18</div></div>
+      <div class="day-card">
+        <div class="day-top">
+          <div><h3>Castles in the clouds</h3><div class="day-loc">SINTRA · DAY TRIP</div></div>
+          <span class="day-tag tag-trip">Day Trip</span>
+        </div>
+        <div class="day-schedule">
+          <div class="block"><span class="when">Morning</span><span class="what">Train from Rossio to Sintra (~40 min). Pena Palace first — book timed entry ahead, it gets busy.</span></div>
+          <div class="block"><span class="when">Midday</span><span class="what">Quinta da Regaleira — the well, the spiral staircase, the gardens.</span></div>
+          <div class="block"><span class="when">Afternoon</span><span class="what">Cabo da Roca for sunset — the westernmost point of mainland Europe.</span></div>
+          <div class="block"><span class="when">Evening</span><span class="what">Train back to Lisbon, dinner in town.</span></div>
+        </div>
+        <div class="day-foot">
+          <div class="item"><div class="lab">Don't Miss</div><div class="txt">The view from Pena Palace's terraces on a clear day.</div></div>
+          <div class="item"><div class="lab">Eat &amp; Drink</div><div class="txt"><b>Ofício</b> — a few minutes from the hotel, modern Portuguese with a genuinely good wine list.</div></div>
+        </div>
+        <div class="day-journal" data-day="04">
+          <div class="journal-head"><span class="lab">Trip Journal</span><label class="add-photo">+ Add photo<input type="file" accept="image/*" multiple onchange="handleFiles(this,'04')"></label></div>
+          <div class="gallery" id="gallery-04"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 5 -->
+    <div class="day" id="day-05" data-date="2026-10-19">
+      <div class="day-pin"><div class="dot"></div><div class="dnum">DAY 05</div><div class="ddate">Mon Oct 19</div></div>
+      <div class="day-card">
+        <div class="day-top">
+          <div><h3>South to the Algarve</h3><div class="day-loc">LISBON → LAGOS</div></div>
+          <span class="day-tag tag-travel">Travel Day</span>
+        </div>
+        <div class="day-schedule">
+          <div class="block"><span class="when">Morning</span><span class="what">Check out of Vincci Baixa, pick up the rental car in Lisbon.</span></div>
+          <div class="block"><span class="when">Midday</span><span class="what">Drive south on the A2 to Lagos, ~2h45m direct. Stop whenever you want — that's the whole point of driving this leg.</span></div>
+          <div class="block"><span class="when">Evening</span><span class="what">Check into Lagos Avenida Hotel. Easy first look at the Marina and Old Town, maybe catch the last light at Ponta da Piedade.</span></div>
+        </div>
+        <div class="day-foot">
+          <div class="item"><div class="lab">Don't Miss</div><div class="txt">First glimpse of the cliffs at Ponta da Piedade in the golden hour.</div></div>
+          <div class="item"><div class="lab">Eat &amp; Drink</div><div class="txt"><b>No Pátio</b> — relaxed courtyard restaurant in Old Town, easy after a drive.</div></div>
+        </div>
+        <div class="day-journal" data-day="05">
+          <div class="journal-head"><span class="lab">Trip Journal</span><label class="add-photo">+ Add photo<input type="file" accept="image/*" multiple onchange="handleFiles(this,'05')"></label></div>
+          <div class="gallery" id="gallery-05"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 6 -->
+    <div class="day" id="day-06" data-date="2026-10-20">
+      <div class="day-pin"><div class="dot"></div><div class="dnum">DAY 06</div><div class="ddate">Tue Oct 20</div></div>
+      <div class="day-card">
+        <div class="day-top">
+          <div><h3>Cliffs, beaches, slow time</h3><div class="day-loc">LAGOS · ALGARVE</div></div>
+          <span class="day-tag tag-trip">Day Trip</span>
+        </div>
+        <div class="day-schedule">
+          <div class="block"><span class="when">Morning</span><span class="what">Beach time — Praia Dona Ana or Praia do Camilo, both an easy drive or short walk from Old Town.</span></div>
+          <div class="block"><span class="when">Midday</span><span class="what">A boat tour out to Ponta da Piedade — you sit, the boat does the work, and the sea caves are worth it.</span></div>
+          <div class="block"><span class="when">Afternoon</span><span class="what">Wander the walled Old Town — cobbled lanes, the old slave market museum, the marina.</span></div>
+          <div class="block"><span class="when">Evening</span><span class="what">Relaxed dinner, no agenda.</span></div>
+        </div>
+        <div class="day-foot">
+          <div class="item"><div class="lab">Don't Miss</div><div class="txt">The sea caves at Ponta da Piedade from the water — better than from the cliffside.</div></div>
+          <div class="item"><div class="lab">Eat &amp; Drink</div><div class="txt"><b>A Forja</b> — Old Town grill house, simple grilled fish and good local wine for whoever's drinking.</div></div>
+        </div>
+        <div class="day-journal" data-day="06">
+          <div class="journal-head"><span class="lab">Trip Journal</span><label class="add-photo">+ Add photo<input type="file" accept="image/*" multiple onchange="handleFiles(this,'06')"></label></div>
+          <div class="gallery" id="gallery-06"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 7 -->
+    <div class="day" id="day-07" data-date="2026-10-21">
+      <div class="day-pin"><div class="dot"></div><div class="dnum">DAY 07</div><div class="ddate">Wed Oct 21</div></div>
+      <div class="day-card">
+        <div class="day-top">
+          <div><h3>On to Porto</h3><div class="day-loc">LAGOS → PORTO</div></div>
+          <span class="day-tag tag-travel">Travel Day</span>
+        </div>
+        <div class="day-schedule">
+          <div class="block"><span class="when">Morning</span><span class="what">Check out of Lagos Avenida Hotel early, start the long drive north — ~5h15m direct, so an early start makes the day feel a lot less rushed.</span></div>
+          <div class="block"><span class="when">Midday</span><span class="what">Lunch and a proper stretch break in Coimbra — it sits right on the route, about two-thirds of the way up.</span></div>
+          <div class="block"><span class="when">Afternoon</span><span class="what">Finish the drive into Porto, drop off the rental car, check into Ribeira Douro Hotel.</span></div>
+          <div class="block"><span class="when">Evening</span><span class="what">Easy walk along the Ribeira riverside and the Dom Luís I bridge — nothing ambitious tonight.</span></div>
+        </div>
+        <div class="day-foot">
+          <div class="item"><div class="lab">Don't Miss</div><div class="txt">The view of Ribeira's stacked houses from the bridge deck at dusk.</div></div>
+          <div class="item"><div class="lab">Eat &amp; Drink</div><div class="txt"><b>Wine Quay Bar</b> — Portuguese tapas and a strong by-the-glass list, right on the riverfront.</div></div>
+        </div>
+        <div class="day-journal" data-day="07">
+          <div class="journal-head"><span class="lab">Trip Journal</span><label class="add-photo">+ Add photo<input type="file" accept="image/*" multiple onchange="handleFiles(this,'07')"></label></div>
+          <div class="gallery" id="gallery-07"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 8 -->
+    <div class="day" id="day-08" data-date="2026-10-22">
+      <div class="day-pin"><div class="dot"></div><div class="dnum">DAY 08</div><div class="ddate">Thu Oct 22</div></div>
+      <div class="day-card">
+        <div class="day-top">
+          <div><h3>Bookshops and port wine</h3><div class="day-loc">PORTO · CLÉRIGOS / VILA NOVA DE GAIA</div></div>
+          <span class="day-tag tag-sight">Sightseeing</span>
+        </div>
+        <div class="day-schedule">
+          <div class="block"><span class="when">Morning</span><span class="what">Livraria Lello (book timed tickets ahead), then Clérigos Tower.</span></div>
+          <div class="block"><span class="when">Midday</span><span class="what">Lunch at Bolhão Market.</span></div>
+          <div class="block"><span class="when">Afternoon</span><span class="what">Cross into Vila Nova de Gaia for a port wine cellar tour and tasting — Graham's, Calém, or Ferreira.</span></div>
+          <div class="block"><span class="when">Evening</span><span class="what">Dinner with a river view back in Ribeira.</span></div>
+        </div>
+        <div class="day-foot">
+          <div class="item"><div class="lab">Don't Miss</div><div class="txt">The view from Gaia back across to Ribeira at dusk.</div></div>
+          <div class="item"><div class="lab">Eat &amp; Drink</div><div class="txt"><b>Vinhas d'Alho</b> — a Ribeira terrace table right over the Douro. A good one for a celebratory night.</div></div>
+        </div>
+        <div class="day-journal" data-day="08">
+          <div class="journal-head"><span class="lab">Trip Journal</span><label class="add-photo">+ Add photo<input type="file" accept="image/*" multiple onchange="handleFiles(this,'08')"></label></div>
+          <div class="gallery" id="gallery-08"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 9 -->
+    <div class="day" id="day-09" data-date="2026-10-23">
+      <div class="day-pin"><div class="dot"></div><div class="dnum">DAY 09</div><div class="ddate">Fri Oct 23</div></div>
+      <div class="day-card">
+        <div class="day-top">
+          <div><h3>Terraces and tastings</h3><div class="day-loc">DOURO VALLEY · DAY TRIP</div></div>
+          <span class="day-tag tag-trip">Day Trip</span>
+        </div>
+        <div class="day-schedule">
+          <div class="block"><span class="when">Full day</span><span class="what">Small-group or private Douro Valley tour — terraced vineyards, a river cruise, wine-tasting lunch at a quinta. Let someone else drive these roads. The full version, no need to rush it this time.</span></div>
+          <div class="block"><span class="when">Evening</span><span class="what">Back in Porto, low-key last dinner. Pack tonight — no hotel tomorrow, straight to the train.</span></div>
+        </div>
+        <div class="day-foot">
+          <div class="item"><div class="lab">Don't Miss</div><div class="txt">The river-level view of the vineyard terraces from the boat.</div></div>
+          <div class="item"><div class="lab">Eat &amp; Drink</div><div class="txt"><b>Café Santiago</b> — a francesinha, Porto's signature sandwich. Yes, after a day of wine. It's still the move.</div></div>
+        </div>
+        <div class="day-journal" data-day="09">
+          <div class="journal-head"><span class="lab">Trip Journal</span><label class="add-photo">+ Add photo<input type="file" accept="image/*" multiple onchange="handleFiles(this,'09')"></label></div>
+          <div class="gallery" id="gallery-09"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 10 -->
+    <div class="day" id="day-10" data-date="2026-10-24">
+      <div class="day-pin"><div class="dot"></div><div class="dnum">DAY 10</div><div class="ddate">Sat Oct 24</div></div>
+      <div class="day-card">
+        <div class="day-top">
+          <div><h3>Porto to Toronto</h3><div class="day-loc">PORTO → LISBON → TORONTO</div></div>
+          <span class="day-tag tag-travel">Travel Day</span>
+        </div>
+        <div class="day-schedule">
+          <div class="block"><span class="when">Morning</span><span class="what">Check out of Ribeira Douro Hotel. Late-morning Alfa Pendular train to Lisbon, ~2h45m — aim to depart Porto around 11:00 AM.</span></div>
+          <div class="block"><span class="when">Afternoon</span><span class="what">Arrive Lisbon's Oriente station ~1:45 PM, hop the metro red line straight to the airport. No taxi, no detour into the city.</span></div>
+          <div class="block"><span class="when">Evening</span><span class="what">TP259 departs LIS 5:40 PM, nonstop. Land in Toronto ~9:00 PM — home in time to sleep in your own bed. Welcome to 30.</span></div>
+        </div>
+        <div class="day-foot">
+          <div class="item"><div class="lab">Don't Miss</div><div class="txt">A relaxed airport lunch in Lisbon instead of a mad dash — you've got the buffer for it.</div></div>
+          <div class="item"><div class="lab">Eat &amp; Drink</div><div class="txt">Lunch at LIS before boarding — you'll be home before dinner either way.</div></div>
+        </div>
+        <div class="day-journal" data-day="10">
+          <div class="journal-head"><span class="lab">Trip Journal</span><label class="add-photo">+ Add photo<input type="file" accept="image/*" multiple onchange="handleFiles(this,'10')"></label></div>
+          <div class="gallery" id="gallery-10"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer id="eats">
+  <div class="wrap">
+    <div>
+      <h4>Before you go</h4>
+      <p>A few last things worth sorting before October 15th rolls around — small stuff now saves you a headache mid-trip. Tap to check off; it remembers next time you open this page.</p>
+    </div>
+    <div>
+      <ul class="checklist" id="checklist">
+        <li data-id="pack-1"><input type="checkbox" id="pack-1"><label for="pack-1">Book Pena Palace and Livraria Lello tickets online in advance — both sell out same-day slots.</label></li>
+        <li data-id="pack-6"><input type="checkbox" id="pack-6"><label for="pack-6">Book the one-way rental car — Lisbon pickup, Porto drop-off — and check the one-way fee across a couple of companies before committing.</label></li>
+        <li data-id="pack-2"><input type="checkbox" id="pack-2"><label for="pack-2">Reserve Lisbon ↔ Porto train tickets on cp.pt once dates are locked in.</label></li>
+        <li data-id="pack-3"><input type="checkbox" id="pack-3"><label for="pack-3">Grab a Portugal eSIM before you land — handy for maps, translation, and reservations on the go.</label></li>
+        <li data-id="pack-4"><input type="checkbox" id="pack-4"><label for="pack-4">Mid-October runs roughly 60–70°F (15–21°C) — pack layers, leave the bulky coat at home.</label></li>
+        <li data-id="pack-5"><input type="checkbox" id="pack-5"><label for="pack-5">Reconfirm hotel and flight pricing closer to booking — rates shown here are estimates.</label></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-sign">TAYLOR'S VERSION: THE PORTUGAL ERA · OCT 15–24, 2026 · YYZ ⇄ LIS · TAP AIR PORTUGAL</div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-card">
+    <img id="lb-img" src="" alt="Trip photo">
+    <div class="lightbox-meta">
+      <input class="lightbox-cap" id="lb-cap" type="text" placeholder="Add a caption...">
+      <div class="lightbox-actions">
+        <button class="lb-btn" onclick="saveCaption()">Save caption</button>
+        <button class="lb-btn danger" onclick="deletePhoto()">Delete photo</button>
+      </div>
+    </div>
+    <div class="lb-close" onclick="closeLightbox()">Close</div>
+  </div>
+</div>
+
+<script>
+  // ---------- helpers ----------
+  async function getDayPhotos(dayId){
+    try{
+      const raw = localStorage.getItem('photos:day-' + dayId);
+      return raw ? JSON.parse(raw) : [];
+    }catch(e){
+      return [];
+    }
+  }
+  async function setDayPhotos(dayId, arr){
+    try{
+      localStorage.setItem('photos:day-' + dayId, JSON.stringify(arr));
+    }catch(e){
+      console.error('Could not save photo', e);
+      alert('Could not save that photo — your browser storage may be full. Try deleting an older photo first.');
+    }
+  }
+
+  function resizeImage(file, maxDim, quality){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > h && w > maxDim){ h = Math.round(h * (maxDim / w)); w = maxDim; }
+          else if (h > maxDim){ w = Math.round(w * (maxDim / h)); h = maxDim; }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleFiles(input, dayId){
+    const files = Array.from(input.files || []);
+    if (!files.length) return;
+    const gallery = document.getElementById('gallery-' + dayId);
+    const existing = await getDayPhotos(dayId);
+    for (const file of files){
+      try{
+        const dataUrl = await resizeImage(file, 1000, 0.7);
+        existing.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2,7), src: dataUrl, caption: '' });
+      }catch(e){ console.error('Could not process image', e); }
+    }
+    await setDayPhotos(dayId, existing);
+    renderGallery(dayId, existing);
+    input.value = '';
+  }
+
+  function renderGallery(dayId, photos){
+    const gallery = document.getElementById('gallery-' + dayId);
+    if (!gallery) return;
+    if (!photos || !photos.length){
+      gallery.innerHTML = '<span class="empty">No photos yet — add one when you get there.</span>';
+      return;
+    }
+    gallery.innerHTML = photos.map((p, i) =>
+      '<div class="thumb" onclick="openLightbox(\'' + dayId + '\',' + i + ')"><img src="' + p.src + '" alt="Trip photo"></div>'
+    ).join('');
+  }
+
+  async function initGalleries(){
+    const days = ['01','02','03','04','05','06','07','08','09','10'];
+    for (const d of days){
+      const photos = await getDayPhotos(d);
+      renderGallery(d, photos);
+    }
+  }
+
+  // ---------- lightbox ----------
+  let lbDay = null, lbIndex = null;
+  async function openLightbox(dayId, index){
+    const photos = await getDayPhotos(dayId);
+    if (!photos[index]) return;
+    lbDay = dayId; lbIndex = index;
+    document.getElementById('lb-img').src = photos[index].src;
+    document.getElementById('lb-cap').value = photos[index].caption || '';
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('open');
+    lbDay = null; lbIndex = null;
+  }
+  async function saveCaption(){
+    if (lbDay === null) return;
+    const photos = await getDayPhotos(lbDay);
+    if (photos[lbIndex]){
+      photos[lbIndex].caption = document.getElementById('lb-cap').value;
+      await setDayPhotos(lbDay, photos);
+    }
+    closeLightbox();
+  }
+  async function deletePhoto(){
+    if (lbDay === null) return;
+    const photos = await getDayPhotos(lbDay);
+    photos.splice(lbIndex, 1);
+    await setDayPhotos(lbDay, photos);
+    renderGallery(lbDay, photos);
+    closeLightbox();
+  }
+  document.getElementById('lightbox').addEventListener('click', (e) => {
+    if (e.target.id === 'lightbox') closeLightbox();
+  });
+
+  // ---------- today highlight ----------
+  function markToday(){
+    const todayStr = new Date().toISOString().slice(0,10);
+    document.querySelectorAll('.day[data-date]').forEach(dayEl => {
+      if (dayEl.getAttribute('data-date') === todayStr){
+        const ddate = dayEl.querySelector('.ddate');
+        const card = dayEl.querySelector('.day-card');
+        if (ddate && !ddate.querySelector('.today-badge')){
+          const badge = document.createElement('div');
+          badge.className = 'today-badge';
+          badge.textContent = 'Today';
+          ddate.appendChild(badge);
+        }
+        if (card) card.classList.add('is-today');
+        setTimeout(() => dayEl.scrollIntoView({ behavior: 'smooth', block: 'center' }), 400);
+      }
+    });
+  }
+
+  // ---------- packing checklist ----------
+  async function initChecklist(){
+    let state = {};
+    try{
+      const raw = localStorage.getItem('packing-checklist');
+      state = raw ? JSON.parse(raw) : {};
+    }catch(e){ state = {}; }
+    document.querySelectorAll('#checklist input[type=checkbox]').forEach(box => {
+      const id = box.id;
+      box.checked = !!state[id];
+      box.closest('li').classList.toggle('checked', box.checked);
+      box.addEventListener('change', async () => {
+        state[box.id] = box.checked;
+        box.closest('li').classList.toggle('checked', box.checked);
+        try{ localStorage.setItem('packing-checklist', JSON.stringify(state)); }
+        catch(e){ console.error('Could not save checklist', e); }
+      });
+    });
+  }
+
+  // ---------- countdown ----------
+  function updateCountdown(){
+    const target = new Date('2026-10-15T17:35:00-04:00').getTime();
+    const tripEnd = new Date('2026-10-24T23:59:00-04:00').getTime();
+    const now = new Date().getTime();
+    const cd = document.getElementById('countdown');
+    const cap = document.getElementById('cd-caption');
+    if (!cd || !cap) return;
+    if (now < target){
+      const diff = target - now;
+      const d = Math.floor(diff / (1000*60*60*24));
+      const h = Math.floor((diff / (1000*60*60)) % 24);
+      const m = Math.floor((diff / (1000*60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+      cd.style.display = 'flex';
+      cap.textContent = 'until wheels up — TP258 to Lisbon';
+      cap.classList.remove('cd-live');
+    } else if (now >= target && now <= tripEnd){
+      cd.style.display = 'none';
+      cap.textContent = "You're in Portugal right now — Taylor's Version is officially happening.";
+      cap.classList.add('cd-live');
+    } else {
+      cd.style.display = 'none';
+      cap.textContent = "The Portugal Era is in the books.";
+      cap.classList.remove('cd-live');
+    }
+  }
+
+  initGalleries();
+  initChecklist();
+  markToday();
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
